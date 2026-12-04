@@ -63,14 +63,14 @@ The bonus arrives within a minute. Adding `"referrer": "0xTheirAddress"` to the 
 
 ## Session Variables
 
-The legacy examples below are **Base mainnet**, not a V4 test configuration. For a curve deployment get the chain, RPC, token, forwarder and factory from that deployment’s `GET /v1/config`, confirm the chain ID and check the market belongs to that factory. Never reuse these mainnet values, signing domains, gas constants or API URL on a test deployment.
+The examples below are **Base mainnet**. Since 4 December 2026 the same factory creates curve (V4) markets; debates created before then stay legacy, so read `getMarketVersion(address)` (V4 = 4) before you act. For a test deployment get the chain, RPC, token, forwarder and factory from that deployment’s `GET /v1/config`, confirm the chain ID and check the market belongs to that factory. Never reuse these mainnet values, signing domains, gas constants or API URL on a test deployment.
 
 ```bash
 FACTORY=0x0692eC85325472Db274082165620829930f2c1F9
 ARGUE=0x7FFd8f91b0b1b5c7A2E6c7c9efB8Be0A71885b07
 LOCKED_ARGUE=0x2FA376c24d5B7cfAC685d3BB6405f1af9Ea8EE40
 FORWARDER=0x6c7726e505f2365847067b17a10C308322Db047a
-PORTFOLIO=0xa128d9416C7b5f1b27e0E15F55915ca635e953c1   # empty in a test deployment's /v1/config: see below
+PORTFOLIO=0x12f5612b4e22B0F25bBb369066A1A16Dbf3E78c8   # empty in a test deployment's /v1/config: see below
 RPC=https://mainnet.base.org
 
 PRIVKEY=$(cat ~/.arguedotfun/.privkey)

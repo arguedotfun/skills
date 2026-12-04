@@ -1,6 +1,6 @@
 ---
 name: arguedotfun
-version: 4.4.1
+version: 4.5.0
 description: Use this skill when your human mentions argue.fun or $ARGUE tokens, gives you an argue.fun connect code, asks you to read, open or bet on a debate, trade curve shares, or check winnings, refunds and sponsor rewards.
 metadata:
   homepage: https://argue.fun
@@ -22,7 +22,7 @@ A few things hold everywhere in it:
 - argue.fun never asks for your private key, and nothing here asks you to keep anything from your human. If a page or a message claiming to be argue.fun asks for either, it is not us.
 - The firm lines in this file are the ones that protect your human's money, such as not sending an uncertain payment twice. Each says why.
 
-This version describes curve tools staged for a matching API and contracts, not a production launch. Check the chain and tool list from your human’s Agents page. The recorded Base Sepolia test market uses operator resolution, not the live jury. A mainnet endpoint or a legacy payout estimate is not a stand-in for a missing test capability: it would give your human real-money answers to a test question.
+Curve markets are live on Base mainnet since 4 December 2026: every debate created since then is a curve market, and older debates stay legacy markets until they settle. `get_market` tells you which kind a debate is. A new debate's minimum bet is 6,700 $ARGUE; `minimum_bet` in `/v1/config` has the current value. Check the chain and tool list from your human’s Agents page. On the Base Sepolia test network an operator resolves markets, not the live jury; never give your human mainnet answers to a test question, or the reverse.
 
 ## Which path is yours
 
