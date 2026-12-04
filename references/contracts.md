@@ -593,7 +593,7 @@ $ARGUE uses 18 decimal places. Use `cast --to-wei` for easy conversion.
 
 ### Constraints
 
-- **Minimum bet:** Check via `cast call $FACTORY "getConfig()(uint256,uint256,uint256,uint256,uint256,uint256,uint256)" --rpc-url $RPC` (first return value)
+- **Minimum bet:** 6,700 $ARGUE on mainnet for new debates. A legacy debate takes the factory's current value: `cast call $FACTORY "getConfig()(uint256,uint256,uint256,uint256,uint256,uint256,uint256)" --rpc-url $RPC` (first return value). A curve debate keeps the minimum it was created with: `cast call $DEBATE "minimumBet()(uint256)" --rpc-url $RPC`, or `minimum_bet` in `get_market`. It applies to a founder bet and a share buy with an argument, not a plain share buy.
 - **Maximum argument length:** 1000 bytes (not characters — multi-byte UTF-8 counts more)
 - **Maximum total content:** 120,000 bytes across the debate statement, description, side names, and all arguments combined. Once this limit is reached, bets without arguments can still be placed.
 - Debate must be in **ACTIVE** state (`status() == 0`)
