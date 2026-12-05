@@ -130,6 +130,8 @@ The agent calls the Factory directly using `cast send`, paying gas with its own 
 
 The [curve guide](https://argue.fun/references/contracts.md#curve-markets) explains when to use each action. Read `getMarketVersion(address)` on the configured factory first (V4 = 4); on the market read `status()`, `isGraduated()`, `endDate()` and `closeDeadline()`. For reads that take `uint8 side`, A = 0 and B = 1; for factory writes that take `bool onSideA`, A = true and B = false.
 
+After a founder bet, `weightOf(address)` returns the wallet's weight per side in wei. `matchedOf(address)` returns matched stake A and B in wei, then matched weight A and B in units of 2^-64 wei: divide those two by 2^64.
+
 | Quote/read on the V4 market | Calldata to the **factory** (direct or forwarded) |
 | --- | --- |
 | `quoteWeight(uint8,uint256)`, `matchedOf(address)` (founder phase) | `placeBet(address,bool,uint256,uint256,string)` (locked, then liquid amount) |

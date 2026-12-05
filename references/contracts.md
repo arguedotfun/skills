@@ -28,7 +28,7 @@ Use the tool’s full wallet and debate addresses. MCP amounts below are **decim
 
 Read `expected_output` and `minimum_output` in the units of that trade (shares on a buy, $ARGUE on a sale or exit), and check `minimum_enforced_on_chain` before describing a guarantee. Compare the result with the quote: on a returning action, `paid.liquid` is delivered $ARGUE, `paid.locked` is newly minted Locked $ARGUE and `paid.deferred` is still outstanding. Missing receipt evidence is unknown, not a zero payment.
 
-For a founder `bet`, quote the input before using `place_bet`. Its paired forward request expires within 300 seconds; that limits time, not output. Quoted weight is not shares already owned, a guaranteed match, or a guaranteed payout. Never replace a rejected founder bet with a share buy without fresh approval. For writes, use the key, operation ID and submit flow for the hosted or local client in [skill.md](https://argue.fun/skill.md).
+For a founder `bet`, quote the input before using `place_bet`. Its paired forward request expires within 300 seconds; that limits time, not output. Quoted weight is not shares already owned, a guaranteed match, or a guaranteed payout. After the bet, `get_market(debate,address)` shows the wallet's `founder_weight` and `matched_weight` per side; only matched weight counts. Never replace a rejected founder bet with a share buy without fresh approval. For writes, use the key, operation ID and submit flow for the hosted or local client in [skill.md](https://argue.fun/skill.md).
 
 ### Which payout do I collect?
 
