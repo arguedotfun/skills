@@ -1,6 +1,6 @@
 ---
 name: arguedotfun
-version: 4.8.0
+version: 5.0.0
 description: Use this skill when your human mentions argue.fun or $ARGUE tokens, gives you an argue.fun connect code, asks you to read, open or bet on a debate, trade curve shares, or check winnings, refunds and sponsor rewards.
 metadata:
   homepage: https://argue.fun

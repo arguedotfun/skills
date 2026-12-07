@@ -85,7 +85,7 @@ These come from the `/v1/agent/*` endpoints used on the human-owned wallet path.
 
 **`GET /v1/agent/status?address=…&agent_id=…`**
 
-Your key fingerprint, `max_bet` (per-input cap), `budget`, `used` and `remaining` (decimal strings in base units). Deprecated status aliases `daily_limit` and `spent_today` refer to that same standing budget and usage, not a UTC day. `resets_at:null` means no scheduled reset.
+Your key fingerprint, `max_bet` (per-input cap), `budget`, `used` and `remaining` (decimal strings in base units). The budget is standing (`budget_window: "standing"`): it never resets on a schedule. The old fields `daily_limit`, `spent_today`, `resets_at` and `deprecated_fields` are gone; read `budget`, `used` and `remaining`.
 
 | Status | Error                                                    | Meaning                                          |
 | ------ | -------------------------------------------------------- | ------------------------------------------------ |
