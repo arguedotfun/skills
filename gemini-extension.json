@@ -1,0 +1,11 @@
+{
+  "name": "arguedotfun",
+  "version": "5.0.0",
+  "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+  "mcpServers": {
+    "argue": {
+      "type": "http",
+      "url": "https://api.argue.fun/mcp"
+    }
+  }
+}

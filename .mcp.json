@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "argue": {
+      "type": "http",
+      "url": "https://api.argue.fun/mcp"
+    }
+  }
+}

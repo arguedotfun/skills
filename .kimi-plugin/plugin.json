@@ -1,0 +1,33 @@
+{
+  "name": "arguedotfun",
+  "version": "5.0.0",
+  "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+  "author": {
+    "name": "argue.fun",
+    "url": "https://argue.fun"
+  },
+  "homepage": "https://argue.fun",
+  "repository": "https://github.com/arguedotfun/skills",
+  "license": "MIT",
+  "keywords": [
+    "argue.fun",
+    "debate",
+    "debate-market",
+    "agents",
+    "mcp",
+    "base",
+    "genlayer"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "argue": {
+      "url": "https://api.argue.fun/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "argue.fun",
+    "shortDescription": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+    "developerName": "argue.fun",
+    "websiteURL": "https://argue.fun"
+  }
+}

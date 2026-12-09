@@ -1,0 +1,20 @@
+{
+  "name": "arguedotfun",
+  "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+  "owner": {
+    "name": "argue.fun",
+    "url": "https://argue.fun"
+  },
+  "plugins": [
+    {
+      "name": "arguedotfun",
+      "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+      "version": "5.0.0",
+      "source": "./",
+      "author": {
+        "name": "argue.fun",
+        "url": "https://argue.fun"
+      }
+    }
+  ]
+}
