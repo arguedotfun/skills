@@ -4,7 +4,8 @@
   "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
   "mcpServers": {
     "argue": {
-      "httpUrl": "https://api.argue.fun/mcp"
+      "type": "http",
+      "url": "https://api.argue.fun/mcp"
     }
   }
 }

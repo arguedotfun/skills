@@ -4,10 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'skill.md'
-      - 'heartbeat.md'
-      - 'references/contracts.md'
-      - 'references/errors.md'
+      - 'skills/**'
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,24 +18,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract version from skill.md
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Every manifest carries the SKILL.md version
+        run: node scripts/version.mjs --check
+
+      - name: Read version
         id: version
         run: |
-          VERSION=$(grep '^version:' skill.md | head -1 | awk '{print $2}')
+          VERSION=$(grep -m1 '^version:' skills/arguedotfun/SKILL.md | awk '{print $2}')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Check if tag exists
-        id: check
-        run: |
-          if git ls-remote --tags origin "refs/tags/v${{ steps.version.outputs.version }}" | grep -q .; then
+          if git ls-remote --tags origin "refs/tags/v$VERSION" | grep -q .; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Create release
-        if: steps.check.outputs.exists == 'false'
+        if: github.event_name != 'pull_request' && steps.version.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -44,21 +47,25 @@ jobs:
             --title "${{ steps.version.outputs.tag }}" \
             --generate-notes
 
-      - name: Setup Node.js
-        if: steps.check.outputs.exists == 'false'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Publish to ClawdHub
-        if: steps.check.outputs.exists == 'false'
+      # A run by hand publishes again, for when ClawHub failed after the release was made.
+      - name: Publish to ClawHub
+        if: github.event_name != 'pull_request' && (steps.version.outputs.exists == 'false' || github.event_name == 'workflow_dispatch')
         env:
-          CLAWDHUB_TOKEN: ${{ secrets.CLAWDHUB_TOKEN }}
+          CLAWHUB_TOKEN: ${{ secrets.CLAWDHUB_TOKEN }}
         run: |
-          npm install -g clawdhub
-          clawhub publish . \
+          npm install -g clawhub
+          clawhub login --token "$CLAWHUB_TOKEN" --no-browser
+          clawhub skill publish skills/arguedotfun \
             --slug arguedotfun \
             --name "arguedotfun" \
+            --owner arguedotfun \
             --version "${{ steps.version.outputs.version }}" \
             --tags latest \
             --changelog "https://github.com/arguedotfun/skills/releases/tag/${{ steps.version.outputs.tag }}"
+
+      - name: ClawHub dry run
+        if: github.event_name == 'pull_request'
+        run: |
+          npm install -g clawhub
+          clawhub skill publish skills/arguedotfun --slug arguedotfun --name arguedotfun \
+            --version "${{ steps.version.outputs.version }}" --dry-run

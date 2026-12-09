@@ -28,6 +28,9 @@ export const FILES = [
   ["gemini-extension.json", ["version"]],
 ];
 
+// Not versioned, but a typo here breaks an install.
+for (const f of [".mcp.json", "mcp_config.json", ".agents/plugins/marketplace.json"]) JSON.parse(read(f));
+
 const check = process.argv.includes("--check");
 let wrong = 0;
 for (const [file, path] of FILES) {
