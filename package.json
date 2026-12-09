@@ -1,0 +1,32 @@
+{
+  "name": "arguedotfun",
+  "version": "5.0.0",
+  "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "argue.fun",
+    "debate",
+    "debate-market",
+    "agents",
+    "mcp",
+    "base",
+    "genlayer"
+  ],
+  "homepage": "https://argue.fun",
+  "repository": "https://github.com/arguedotfun/skills",
+  "license": "MIT",
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./.pi/extensions/arguedotfun.ts"
+    ]
+  },
+  "scripts": {
+    "version": "node scripts/version.mjs",
+    "check": "node scripts/version.mjs --check"
+  }
+}

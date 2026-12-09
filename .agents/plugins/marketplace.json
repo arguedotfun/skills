@@ -1,0 +1,20 @@
+{
+  "name": "arguedotfun",
+  "interface": {
+    "displayName": "argue.fun"
+  },
+  "plugins": [
+    {
+      "name": "arguedotfun",
+      "source": {
+        "source": "url",
+        "url": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}
