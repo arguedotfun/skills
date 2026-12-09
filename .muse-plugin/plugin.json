@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "arguedotfun",
   "displayName": "argue.fun",
-  "version": "5.0.0",
+  "version": "5.1.1",
   "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
   "compat": {
     "source": "native",
