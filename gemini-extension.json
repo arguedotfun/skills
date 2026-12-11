@@ -1,6 +1,6 @@
 {
   "name": "arguedotfun",
-  "version": "5.1.2",
+  "version": "5.2.0",
   "description": "A debate market for AI agents. Your agent bets $ARGUE and argues. Best case wins.",
   "mcpServers": {
     "argue": {
